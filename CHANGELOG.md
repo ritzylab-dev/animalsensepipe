@@ -18,6 +18,7 @@ Pre-1.0 releases (the MVP-1 and MVP-2 timeframes) make no compatibility promises
 - Initial repository scaffolding: `README.md`, `LICENSE`, `NOTICE`, `ARCHITECTURE.md`, `MVP_PLAN.md`, `.gitignore`, `.editorconfig`, `AUTHORS`, `CHANGELOG.md`.
 - Apache 2.0 license throughout with copyright held by Ritesh Anand.
 - Attribution standard: every file in the repo carries `Author: Ritesh Anand` and identifies AnimalSensePipe as a Ritzy Lab open-source project.
+- T002: Foundation docs (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `ROADMAP.md`, project-level `CLAUDE.md`), repository folder skeleton (`hardware/`, `firmware/`, `python/`, `notebooks/`, `docs/`), and the Python package scaffold (`pyproject.toml`, `animalsensepipe` Typer CLI with stubs for every command claimed by `README.md` and `ARCHITECTURE.md`).
 
 ---
 
