@@ -1,0 +1,245 @@
+{
+  "$defs": {
+    "AnimalDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "age_years": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age Years"
+        },
+        "animal_id": {
+          "title": "Animal Id",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "species": {
+          "title": "Species",
+          "type": "string"
+        },
+        "weight_kg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weight Kg"
+        }
+      },
+      "required": [
+        "animal_id",
+        "species"
+      ],
+      "title": "AnimalDescriptor",
+      "type": "object"
+    },
+    "PackDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "animal_descriptor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnimalDescriptor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pack_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Pack Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "animal",
+            "site"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "sensors": {
+          "items": {
+            "$ref": "#/$defs/SensorDescriptor"
+          },
+          "title": "Sensors",
+          "type": "array"
+        },
+        "site_descriptor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SiteDescriptor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "pack_id",
+        "role"
+      ],
+      "title": "PackDescriptor",
+      "type": "object"
+    },
+    "SensorDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "clock_domain": {
+          "title": "Clock Domain",
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "imu",
+            "audio",
+            "gps",
+            "seismic",
+            "env",
+            "magnetic",
+            "video"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sample_rate_hz": {
+          "exclusiveMinimum": 0,
+          "title": "Sample Rate Hz",
+          "type": "number"
+        },
+        "units": {
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "modality",
+        "sample_rate_hz",
+        "units",
+        "clock_domain"
+      ],
+      "title": "SensorDescriptor",
+      "type": "object"
+    },
+    "SiteDescriptor": {
+      "additionalProperties": false,
+      "properties": {
+        "coordinates": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coordinates"
+        },
+        "installation_type": {
+          "title": "Installation Type",
+          "type": "string"
+        },
+        "site_id": {
+          "title": "Site Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site_id",
+        "installation_type"
+      ],
+      "title": "SiteDescriptor",
+      "type": "object"
+    }
+  },
+  "$id": "https://animalsensepipe.org/schemas/Manifest.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "packs": {
+      "items": {
+        "$ref": "#/$defs/PackDescriptor"
+      },
+      "title": "Packs",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "aspipe-v0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "session_end": {
+      "format": "date-time",
+      "title": "Session End",
+      "type": "string"
+    },
+    "session_id": {
+      "format": "uuid",
+      "title": "Session Id",
+      "type": "string"
+    },
+    "session_start": {
+      "format": "date-time",
+      "title": "Session Start",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "session_start",
+    "session_end",
+    "created_at"
+  ],
+  "title": "Manifest",
+  "type": "object"
+}
