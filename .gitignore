@@ -1,6 +1,12 @@
 # Coordination infrastructure (Claude PM workflow, not part of public repo)
 .coordinator/
 
+# Claude Code — personal/machine-local files only; team-shared files
+# (.claude/settings.json, .claude/commands/, .claude/agents/, .claude/hooks/)
+# are committed so all contributors inherit the project's Claude rules.
+.claude/settings.local.json
+CLAUDE.local.md
+
 # OS
 .DS_Store
 Thumbs.db
