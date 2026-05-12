@@ -143,6 +143,34 @@ def test_manifest_pack_role_descriptor_mismatch_raises(
         )
 
 
+def test_manifest_pack_animal_with_extra_site_descriptor_raises(
+    make_animal_descriptor, make_site_descriptor
+) -> None:
+    """Animal-role pack must NOT carry a site_descriptor too."""
+    with pytest.raises(ValidationError):
+        PackDescriptor(
+            pack_id="animal_pack_01",
+            role="animal",
+            sensors=[],
+            animal_descriptor=make_animal_descriptor(),
+            site_descriptor=make_site_descriptor(),
+        )
+
+
+def test_manifest_pack_site_with_extra_animal_descriptor_raises(
+    make_animal_descriptor, make_site_descriptor
+) -> None:
+    """Site-role pack must NOT carry an animal_descriptor too."""
+    with pytest.raises(ValidationError):
+        PackDescriptor(
+            pack_id="site_pack_01",
+            role="site",
+            sensors=[],
+            site_descriptor=make_site_descriptor(),
+            animal_descriptor=make_animal_descriptor(),
+        )
+
+
 def test_manifest_emits_json_schema() -> None:
     schema = Manifest.model_json_schema()
     assert isinstance(schema, dict)

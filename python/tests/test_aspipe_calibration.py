@@ -44,6 +44,16 @@ def test_site_baseline_minimal_valid(make_site_baseline) -> None:
     assert "seismic.z_rms" in baseline.metrics
 
 
+def test_animal_baseline_rejects_window_end_before_start(
+    make_animal_baseline,
+) -> None:
+    base = make_animal_baseline()
+    with pytest.raises(ValidationError):
+        make_animal_baseline(window_end=base.window_start.replace(
+            year=base.window_start.year - 1
+        ))
+
+
 def test_baselines_serialize_to_json(
     make_animal_baseline, make_site_baseline
 ) -> None:
