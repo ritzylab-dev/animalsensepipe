@@ -3,19 +3,27 @@
 # SPDX-License-Identifier: Apache-2.0
 """Command-line entry point for AnimalSensePipe.
 
-Every command claimed by README.md and ARCHITECTURE.md exists here. Most are
-stubs that respond with a `not yet implemented` message and point the reader
-at ROADMAP.md. Real behavior is filled in by subsequent tasks (T004 onward).
+Every command claimed by README.md and ARCHITECTURE.md exists here. Most
+remain stubs that respond with a `not yet implemented` message and point
+the reader at ROADMAP.md. The exception is `trace verify`, wired in T003
+to a real implementation that verifies a `.aspipe` archive's SHA-256
+integrity chain.
 """
 
 from __future__ import annotations
 
+import tarfile
 from pathlib import Path
 from typing import Optional
 
 import typer
+import zstandard
+from pydantic import ValidationError
+from rich.console import Console
+from rich.table import Table
 
 from . import __version__
+from .session.io import verify_integrity_from_archive
 
 app = typer.Typer(
     name="animalsensepipe",
@@ -29,6 +37,8 @@ trace_app = typer.Typer(
     no_args_is_help=True,
 )
 app.add_typer(trace_app, name="trace")
+
+_console = Console()
 
 
 def _version_callback(value: bool) -> None:
@@ -103,15 +113,39 @@ def run(
 
 @trace_app.command("verify")
 def trace_verify(
-    file: Path = typer.Argument(..., help="Path to a .aspipe session file."),
+    path: Path = typer.Argument(..., help="Path to a .aspipe session file."),
 ) -> None:
-    """Verify the integrity of a .aspipe session file."""
-    if not file.exists():
-        typer.echo(f"Session file not found: {file}", err=True)
+    """Verify the integrity of a .aspipe session archive."""
+    if not path.exists():
+        _console.print(f"[red]Session file not found:[/red] {path}")
         raise typer.Exit(code=2)
-    _stub(
-        f"trace verify '{file}' — see ROADMAP.md (T004, .aspipe format)."
-    )
+    try:
+        session, outcome = verify_integrity_from_archive(path)
+    except (zstandard.ZstdError, tarfile.TarError, ValueError) as e:
+        _console.print(f"[red]FAIL[/red] {path}: {e}")
+        raise typer.Exit(code=1) from e
+    except ValidationError as e:
+        _console.print(f"[red]FAIL[/red] {path}: invalid manifest — {e.error_count()} error(s)")
+        raise typer.Exit(code=1) from e
+
+    result = outcome.result
+    chain = outcome.chain
+
+    table = Table(title=f"Integrity: {session.manifest.session_id}")
+    table.add_column("File", overflow="fold")
+    table.add_column("SHA-256", overflow="fold", no_wrap=False)
+    for rel_path, sha in chain["files"].items():
+        table.add_row(rel_path, sha)
+    table.add_row("[bold]<chain>[/bold]", chain["chain_hash"])
+    _console.print(table)
+
+    if result.ok:
+        _console.print("[green]OK[/green] Chain integrity verified.")
+        raise typer.Exit(code=0)
+    _console.print(f"[red]FAIL[/red] {result.summary}")
+    for failure in result.failures:
+        _console.print(f"  · {failure.path}: {failure.reason}")
+    raise typer.Exit(code=1)
 
 
 @trace_app.command("report")
