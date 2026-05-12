@@ -1,0 +1,26 @@
+# EditorConfig — https://editorconfig.org
+# Authored by Ritesh Anand <dev@ritzylab.com>
+# AnimalSensePipe — a Ritzy Lab open-source project
+# SPDX-License-Identifier: Apache-2.0
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{md,markdown}]
+trim_trailing_whitespace = false
+
+[*.{js,jsx,ts,tsx,json,yml,yaml,html,css}]
+indent_size = 2
+
+[Makefile]
+indent_style = tab
+
+[*.{py,c,cpp,h,hpp,rs}]
+indent_size = 4

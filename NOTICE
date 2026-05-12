@@ -1,0 +1,20 @@
+AnimalSensePipe
+Copyright 2026 Ritesh Anand
+
+Author and maintainer:
+  Ritesh Anand <dev@ritzylab.com>
+  https://ritzylab.com
+
+AnimalSensePipe is a Ritzy Lab open-source project, authored and
+maintained by Ritesh Anand. Contributions from the community are
+attributed in the AUTHORS file and in the project's Git history.
+
+This product includes software developed by Ritesh Anand and
+contributors to the AnimalSensePipe project
+(https://github.com/ritzylab-dev/animalsensepipe).
+
+AnimalSensePipe runs on EmbedIQ (https://embediq.com), Ritzy Lab's
+open-source firmware and gateway framework, also authored by Ritesh
+Anand and licensed under the Apache License 2.0.
+
+For attribution requirements, see LICENSE (Apache 2.0, Section 4).
