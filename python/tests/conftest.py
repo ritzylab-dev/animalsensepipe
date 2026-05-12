@@ -192,6 +192,7 @@ def make_sample_dataframe() -> Callable[..., pd.DataFrame]:
         n_rows: int = 16,
     ) -> pd.DataFrame:
         ts = pd.date_range(start=_T0, periods=n_rows, freq="10ms", tz="UTC")
+        ts = ts.astype("datetime64[ns, UTC]")
         col_x = f"{pack_id}.{modality}.acc_x"
         col_y = f"{pack_id}.{modality}.acc_y"
         col_z = f"{pack_id}.{modality}.acc_z"
