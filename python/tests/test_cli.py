@@ -64,12 +64,8 @@ def test_trace_verify_missing_file_exits_2(tmp_path: Path) -> None:
     assert "Session file not found" in result.output
 
 
-def test_trace_verify_stub_with_existing_file(tmp_path: Path) -> None:
-    session = tmp_path / "session.aspipe"
-    session.write_bytes(b"placeholder")
-    result = runner.invoke(app, ["trace", "verify", str(session)])
-    assert result.exit_code == 0
-    assert "not yet implemented" in result.stdout
+# `trace verify` is no longer a stub — see test_cli_trace_verify.py for the
+# real-implementation integration tests added in T003.
 
 
 def test_trace_report_stub(tmp_path: Path) -> None:
