@@ -39,7 +39,7 @@ def test_save_archive_filename_uses_session_id(
     out_dir = tmp_path / "out"
     out_dir.mkdir()
     written = save(session, out_dir)
-    assert session.manifest.session_id in written.name
+    assert str(session.manifest.session_id) in written.name
     assert written.suffix == ".aspipe"
 
 
