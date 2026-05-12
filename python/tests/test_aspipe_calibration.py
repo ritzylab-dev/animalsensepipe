@@ -10,7 +10,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from animalsensepipe.session.format import AnimalBaseline, SiteBaseline
+from animalsensepipe.session.format import AnimalBaseline
 
 
 def test_animal_baseline_minimal_valid(make_animal_baseline) -> None:

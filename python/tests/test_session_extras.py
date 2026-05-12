@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 import animalsensepipe.session as session_pkg
-from animalsensepipe.session import IntegrityChain, Session, load, save, verify_integrity
+from animalsensepipe.session import IntegrityChain, load, save, verify_integrity
 from animalsensepipe.session._generate_schemas import regenerate
 
 

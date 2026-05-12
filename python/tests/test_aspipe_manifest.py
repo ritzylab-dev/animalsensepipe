@@ -15,7 +15,6 @@ from animalsensepipe.session.format import (
     Manifest,
     PackDescriptor,
     SensorDescriptor,
-    SiteDescriptor,
 )
 
 
