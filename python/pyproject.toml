@@ -1,0 +1,63 @@
+# Copyright 2026 Ritesh Anand <dev@ritzylab.com>
+# AnimalSensePipe — a Ritzy Lab open-source project
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "animalsensepipe"
+version = "0.0.1.dev1"
+description = "Open sensor pipeline for animal-augmented sensing. A Ritzy Lab open-source project authored by Ritesh Anand."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Ritesh Anand", email = "dev@ritzylab.com" },
+]
+maintainers = [
+  { name = "Ritesh Anand", email = "dev@ritzylab.com" },
+]
+keywords = ["sensor", "pipeline", "animal-behavior", "open-source", "embediq", "ritzylab"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "typer>=0.9.0",
+  "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://animalsensepipe.org"
+Repository = "https://github.com/ritzylab-dev/animalsensepipe"
+Documentation = "https://github.com/ritzylab-dev/animalsensepipe/blob/main/ARCHITECTURE.md"
+
+[project.scripts]
+animalsensepipe = "animalsensepipe.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["animalsensepipe"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
