@@ -7,7 +7,7 @@ Authored by Ritesh Anand. Ritzy Lab open-source. Apache 2.0.
 See https://animalsensepipe.org and ARCHITECTURE.md for details.
 """
 
-__version__ = "0.0.1.dev1"
+__version__ = "0.0.1.dev2"
 __author__ = "Ritesh Anand <dev@ritzylab.com>"
 __license__ = "Apache-2.0"
 
