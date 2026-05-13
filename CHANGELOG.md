@@ -19,6 +19,12 @@ Pre-1.0 releases (the MVP-1 and MVP-2 timeframes) make no compatibility promises
 - Apache 2.0 license throughout with copyright held by Ritesh Anand.
 - Attribution standard: every file in the repo carries `Author: Ritesh Anand` and identifies AnimalSensePipe as a Ritzy Lab open-source project.
 - T002: Foundation docs (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `ROADMAP.md`, project-level `CLAUDE.md`), repository folder skeleton (`hardware/`, `firmware/`, `python/`, `notebooks/`, `docs/`), and the Python package scaffold (`pyproject.toml`, `animalsensepipe` Typer CLI with stubs for every command claimed by `README.md` and `ARCHITECTURE.md`).
+- T003: `.aspipe` v0 session-archive format end-to-end. Pydantic v2 models for `Manifest`, `PackDescriptor`, `AnimalDescriptor`, `SiteDescriptor`, `SensorDescriptor`, `AnimalBaseline`, `SiteBaseline`, `Event`, and the `Session` container in `animalsensepipe.session`; per-pack samples Parquet read/write; SHA-256 chained `INTEGRITY` algorithm with verification result types; tar+zstd `save`/`load` round-trip; auto-emitted JSON Schemas (Draft 2020-12) under `animalsensepipe/session/schemas/` plus an idempotent `_generate_schemas.py`; formal spec at `docs/spec/aspipe-v0.md` and a spec directory README. New runtime dependencies: `pydantic`, `pyyaml`, `pyarrow`, `zstandard`, `pandas`. Test suite expanded from 11 to 74 tests under strict TDD discipline (red-phase commits precede implementation in the `task/T003-*` branch history).
+
+### Changed
+
+- `animalsensepipe trace verify <file>` is now a real verification tool against `.aspipe` archives, not a stub. Exit codes: 0 on PASS, 1 on FAIL (tamper, corrupt archive, manifest validation error, or any I/O error inside the archive), 2 if `<file>` does not exist. Output uses a `rich.Table` of per-file SHA-256 hashes plus the chain hash.
+- Package `__version__` bumped from `0.0.1.dev1` to `0.0.1.dev2`.
 
 ---
 
