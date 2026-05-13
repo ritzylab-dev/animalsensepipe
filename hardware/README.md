@@ -8,20 +8,32 @@ SPDX-License-Identifier: Apache-2.0
 
 > **Author:** Ritesh Anand `<dev@ritzylab.com>` · **Project:** Ritzy Lab · **License:** Apache 2.0
 
-This directory holds the reference hardware for AnimalSensePipe. Two packs are designed and documented in the open: the **animal pack** (worn on collar or harness) and the **site pack** (fixed installation alongside the animal). Both are built from commodity parts with published datasheets; there is no custom silicon and no exotic sensor in either pack.
+This directory holds the reference hardware for AnimalSensePipe. Two packs are designed and documented in the open: the **animal pack** (worn on collar or harness) and the **site pack** (fixed installation alongside the animal). Both are built from commodity parts with published datasheets; there is no custom silicon and no exotic sensor in either pack. The architectural role of each pack — what it senses, how it time-aligns with the other, what the firmware on it does — is documented in [`ARCHITECTURE.md §3`](../ARCHITECTURE.md).
 
-## Subdirectories
+## What lives here
 
-- [`animal_pack/`](animal_pack/) — collar- or harness-worn pack. ESP32-S3, IMU, microphone, optional GPS.
-- [`site_pack/`](site_pack/) — fixed installation. ESP32-S3 or Raspberry Pi Zero 2W, geophone, environmental sensors.
+- [`BOM.md`](BOM.md) — human-readable bill of materials. Sections per pack with vendor, SKU, unit price, datasheet URL, optional/required flag, and notes. Includes per-pack subtotals and a verification date.
+- [`BOM.csv`](BOM.csv) — machine-readable equivalent. RFC 4180-conformant. One row per line item. Same columns as `BOM.md`.
+- [`animal_pack/`](animal_pack/) — animal-worn pack overview, per-sensor justification, and forward references.
+- [`site_pack/`](site_pack/) — site-pack overview, environmental and power profile, and forward references.
 
-## Forward references — coming in future PRs
+## In scope for this PR (T004)
 
-These artifacts are referenced throughout the project but do not yet live in this directory:
+- The bill of materials in human-readable and machine-readable form.
+- Vendor sourcing for every required part with verified prices and datasheet links.
+- Per-pack subtotals and an honest verification of the totals against the README's reference-kit cost envelope.
 
-- `BOM.md` — bill of materials in human-readable Markdown form (vendor links, part numbers, expected price ranges). Lands in T005.
-- `BOM.csv` — machine-readable bill of materials for downstream tooling. Lands in T005.
-- KiCad schematics, board files, and gerbers for each pack. Lands alongside the firmware in T006.
-- Build photos and assembly walkthroughs. Lands with the first reference deployment.
+## Out of scope (future PRs)
 
-For the architectural role of each pack inside the four-layer pipeline, see [ARCHITECTURE.md §2](../ARCHITECTURE.md) and §3.
+- Schematic diagrams (KiCad).
+- PCB layouts and gerbers.
+- 3D-printed collar/harness enclosure STL files and printer profile.
+- Weatherproof site-pack enclosure mounting brackets and antenna feedthroughs.
+- Build photos and step-by-step assembly walkthroughs.
+- A CSV schema validator in CI (planned for T007).
+
+These all require a validated physical prototype build, which is a future task.
+
+## Architectural context
+
+For why each part was chosen — why a 4.5 Hz coil geophone for the site pack, why a 6-axis IMU rather than a 9-axis, why the optional GPS lives on the animal pack rather than the site pack — see [`ARCHITECTURE.md §3`](../ARCHITECTURE.md). For the strategic context of the BOM (cost envelope, supply chain assumptions), see [`MVP_PLAN.md §4.3`](../MVP_PLAN.md).
