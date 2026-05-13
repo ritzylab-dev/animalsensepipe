@@ -91,7 +91,7 @@ Two packs, both buildable from commodity parts. No custom silicon, no exotic sen
 | Pack | Purpose | Cost target | Core parts |
 |------|---------|-------------|------------|
 | **Animal pack** | Worn on collar or harness | $40 – $70 | ESP32-S3 · LSM6DSV IMU · ICS-43434 mic · optional u-blox GPS |
-| **Site pack** | Fixed installation alongside the animal | $80 – $150 | ESP32-S3 / RPi Zero 2W · SM-24 geophone + ADS1256 ADC · BME280 · MMC5983MA |
+| **Site pack** | Fixed installation alongside the animal | $180 – $250 | ESP32-S3 / RPi Zero 2W · SM-24 geophone + ADS1256 ADC · BME280 · MMC5983MA |
 
 Full BOM with vendor links: [hardware/BOM.md](hardware/) — *(coming online over the next two weeks)*
 
