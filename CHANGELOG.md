@@ -25,6 +25,11 @@ Pre-1.0 releases (the MVP-1 and MVP-2 timeframes) make no compatibility promises
 
 - `animalsensepipe trace verify <file>` is now a real verification tool against `.aspipe` archives, not a stub. Exit codes: 0 on PASS, 1 on FAIL (tamper, corrupt archive, manifest validation error, or any I/O error inside the archive), 2 if `<file>` does not exist. Output uses a `rich.Table` of per-file SHA-256 hashes plus the chain hash.
 - Package `__version__` bumped from `0.0.1.dev1` to `0.0.1.dev2`.
+- T004: README site-pack cost envelope corrected from `$80 – $150` to `$180 – $250` based on first end-to-end vendor verification at major US distributors. Original envelope predated the lookup; verified floor is driven by the SM-24 geophone (~$70), an IP66/IP68 enclosure (~$42), and the wall-power-plus-battery-backup pair (~$48). Animal-pack envelope unchanged.
+
+### Added
+
+- T004: Hardware Bill of Materials. `hardware/BOM.md` (human-readable per-pack tables with subtotals) and `hardware/BOM.csv` (RFC 4180, 20 line items, parseable by `csv.DictReader`). Every part carries a verified vendor SKU, current US-distributor price (verified 2026-05-12), and a datasheet URL. Two documented substitutions: LSM6DSV → LSM6DSV16X (animal-pack IMU) and ICS-40730 → ICS-43434 (site-pack measurement mic) — both because no first-tier distributor stocks the original part. Hardware READMEs (`hardware/README.md`, `hardware/animal_pack/README.md`, `hardware/site_pack/README.md`) expanded from T002 stubs with pack envelopes, per-sensor justifications, and explicit Forward references sections.
 
 ---
 
